@@ -87,6 +87,15 @@ repositories {
             includeGroup 'mekanism'
         }
     }
+    // CurseMaven: compile-time copies of the optional addon mods
+    // whose machines the addon mixins patch. Not needed at runtime.
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com/'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
 }
 
 dependencies {
@@ -100,6 +109,16 @@ dependencies {
     // Mekanism (1.20.1) - the mod this addon patches. Required at runtime
     // (declared as a mandatory dependency in mods.toml).
     implementation fg.deobf('mekanism:Mekanism:1.20.1-10.4.16.80')
+
+    // Optional addon mods whose machines are also patched. Compile-time
+    // only: at runtime the mixin plugin applies each addon mixin only
+    // when its mod is present. Versions match the Extraordinary Energy:
+    // Modern pack.
+    compileOnly fg.deobf('curse.maven:mekanism-extras-1026040:8247562')
+    compileOnly fg.deobf('curse.maven:evolved-mekanism-extras-1268159:8472135')
+    compileOnly fg.deobf('curse.maven:mekanism-more-machine-1275257:7884538')
+    compileOnly fg.deobf('curse.maven:mekanism-elements-1103224:9249578')
+    compileOnly fg.deobf('curse.maven:astral-mekanism-1415150:9320136')
 }
 
 tasks.named('processResources', ProcessResources).configure {
