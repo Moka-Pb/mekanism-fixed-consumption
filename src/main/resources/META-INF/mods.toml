@@ -77,3 +77,37 @@ description='''${mod_description}'''
     versionRange="[10.4.16,10.5)"
     ordering="AFTER"
     side="BOTH"
+
+# Optional addon mods: when present, their chemical-consuming
+# machines are patched as well. The mixin plugin gates each addon
+# mixin on its mod being loaded.
+[[dependencies.${mod_id}]]
+    modId="mekanism_extras"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="emextras"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="mekmm"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="mekanismelements"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="astral_mekanism"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -16,9 +16,21 @@ Speed and Chemical upgrades still apply exactly as in Mekanism: the per-operatio
 
 One side effect matches Mekanism's own deterministic branch: with fixed consumption on, chemical can be extracted from the Purification/Injection chamber tanks by pipes.
 
+## Addon machines
+
+When the following addons are installed, their chemical-consuming machines are covered as well (each group has its own config toggle):
+
+- **Mekanism Extras** — purifying/injecting factories (exactly 200 mB per item at equal upgrades) and dissolving factories (exactly 200 mB per ore per lane)
+- **Evolved Mekanism Extras** — same factory coverage
+- **Mekanism: More Machine** — dissolving factories (exactly 200 mB per ore per lane)
+- **Mekanism Elements** — Chemical Demolition Machine (fixed amount per operation: the rounded mean, e.g. 1 mB at no upgrades, 10 mB at 8/8), Radiation Irradiator (fixed total per operation with its mean floored at 1.0, e.g. 24 mB at no upgrades), Adsorption Separator (exactly the recipe fluid amount per tick)
+- **Astral Mekanism** — Adsorption Separator (exactly the recipe fluid amount per tick)
+
+Coverage was verified against Mekanism Extras 1.5.0, Evolved Mekanism Extras 1.5.0-fix1, Mekanism: More Machine 1.2.1, Mekanism Elements 3.0.1 and Astral Mekanism 1.8.4 (the versions in Extraordinary Energy: Modern). The addon mixins only apply when their mod is present, so the mod works with any subset installed.
+
 ## Config
 
-`config/mekfixedconsumption-common.toml` has one toggle per machine group (`purification`, `injection`, `dissolution`, `factories`), all defaulting to true. A machine's mode is chosen when it is placed, so toggle changes apply to newly placed machines (break and replace existing ones, or restart the world).
+`config/mekfixedconsumption-common.toml` has one toggle per machine group (`purification`, `injection`, `dissolution`, `factories`, `mekanismExtras`, `evolvedMekanismExtras`, `mekanismMoreMachine`, `mekanismElements`, `astralMekanism`), all defaulting to true. For the Purification/Injection chambers and the gas factories, a machine's mode is chosen when it is placed, so toggle changes apply to newly placed machines (break and replace existing ones). The dissolution chamber, dissolving factories and the Elements/Astral machines follow the toggle immediately.
 
 ## Requirements
 
